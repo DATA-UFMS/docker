@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  oracle-db:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle-ufms
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PWD=lialedes123
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - /home/vanessa/bkp:/opt/oracle/admin/dumps:/opt/oracle/admin/dumps
+volumes:
+  oracle-data:
